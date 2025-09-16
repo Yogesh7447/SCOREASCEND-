@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Choose Us - SCOREASCEND</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f7f7;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styles */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 4px solid #ffc107;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+        }
+
+        .header.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 90px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo img:hover {
+            transform: scale(1.2);
+        }
+
+        .nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav.active {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 12px 20px;
+            border-radius: 25px;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(23, 162, 184, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .nav a:hover::before {
+            left: 100%;
+        }
+
+        .nav a:hover {
+            color: #17a2b8;
+            background: rgba(23, 162, 184, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(23, 162, 184, 0.2);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 30px;
+            color: #333;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* Why Choose Us Section Styles */
+        .why-choose-us-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        .why-choose-us-title {
+            font-size: 3em;
+            font-weight: 800;
+            color: #1a3c6e;
+            text-align: center;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color 0.3s ease;
+        }
+
+        .why-choose-us-title:hover {
+            color: #ff6f61;
+        }
+
+        .why-choose-us-subtitle {
+            font-size: 1.4em;
+            color: #4a4a4a;
+            text-align: center;
+            margin-bottom: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .why-choose-us-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .reason-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .reason-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reason-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .reason-card i {
+            font-size: 2.5em;
+            color: #17a2b8;
+            margin-bottom: 20px;
+            display: block;
+            text-align: center;
+        }
+
+        .reason-card h3 {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #2b3a67;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .reason-card p {
+            font-size: 1.1em;
+            color: #4a4a4a;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        /* Contact Section Styles */
+        .contact-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 0;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .contact-info {
+            opacity: 0;
+            transform: translateX(-50px);
+            animation: slideInLeft 1s ease-out 0.5s forwards;
+        }
+
+        .contact-form {
+            opacity: 0;
+            transform: translateX(50px);
+            animation: slideInRight 1s ease-out 0.7s forwards;
+        }
+
+        .contact-form .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 0;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-form .card h2 {
+            color: #333;
+            font-size: 2em;
+            font-weight: 600;
+            margin-bottom: 30px;
+            text-align: center;
+            padding: 30px 40px 0;
+        }
+
+        .contact-title {
+            font-size: 3em;
+            font-weight: 800;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .contact-description {
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .contact-details {
+            list-style: none;
+        }
+
+        .contact-details li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .contact-details i {
+            font-size: 1.5em;
+            margin-right: 15px;
+            color: #ffc107;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+            padding: 0 40px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 12px 15px 12px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group label {
+            position: absolute;
+            left: 52px;
+            top: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 0 8px;
+            color: #666;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            transform-origin: left center;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group input:not(:placeholder-shown),
+        .form-group textarea:not(:placeholder-shown) {
+            border-color: #667eea;
+            background: rgba(255, 255, 255, 1);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .form-group input:focus + label,
+        .form-group textarea:focus + label,
+        .form-group input:not(:placeholder-shown) + label,
+        .form-group textarea:not(:placeholder-shown) + label {
+            top: -10px;
+            left: 52px;
+            font-size: 12px;
+            color: #667eea;
+            background: white;
+            transform: scale(0.85);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: #ffc107;
+            color: #333;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: calc(100% - 80px);
+            margin: 20px 40px 40px;
+        }
+
+        .submit-btn:hover {
+            background: #e0a800;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 193, 7, 0.4);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #17a2b8;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(23, 162, 184, 0.3);
+        }
+
+        .scroll-indicator:hover {
+            background: #138496;
+            transform: scale(1.1);
+        }
+
+        .scroll-indicator.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Footer Styles */
+        footer {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 50px 0 20px;
+            width: 100%;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-col h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            font-weight: 600;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 40px;
+            height: 2px;
+            background: #d4a017;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #b3b3b3;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: #d4a017;
+            padding-left: 5px;
+        }
+
+        .footer-col .social-links a {
+            display: inline-block;
+            height: 40px;
+            width: 40px;
+            background: #2c2c4e;
+            margin: 0 10px 10px 0;
+            text-align: center;
+            line-height: 40px;
+            border-radius: 50%;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .footer-col .social-links a:hover {
+            background: #d4a017;
+            transform: translateY(-3px);
+        }
+
+        .footer-col form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-col input {
+            padding: 10px;
+            border: none;
+            background: #2c2c4e;
+            color: #fff;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .footer-col button {
+            padding: 10px;
+            border: none;
+            background: #d4a017;
+            color: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .footer-col button:hover {
+            background: #b38b14;
+        }
+
+        .footer-col .contact-info p {
+            color: #fff;
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #b3b3b3;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }  
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 0 20px;
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .nav {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                background: rgba(255, 255, 255, 0.95);
+                padding: 20px;
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            }
+
+            .nav.active {
+                display: flex;
+            }
+
+            .nav a {
+                padding: 10px;
+                font-size: 1em;
+                text-align: center;
+            }
+
+            .why-choose-us-section {
+                padding: 40px 20px;
+            }
+
+            .why-choose-us-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .why-choose-us-title {
+                font-size: 2.5em;
+            }
+
+            .why-choose-us-subtitle {
+                font-size: 1.2em;
+            }
+
+            .reason-card {
+                padding: 30px;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 0 20px;
+            }
+
+            .contact-title {
+                font-size: 2.5em;
+                text-align: center;
+            }
+
+            .form-group {
+                padding: 0 20px;
+            }
+
+            .form-group label {
+                left: 32px;
+            }
+
+            .form-group input:focus + label,
+            .form-group textarea:focus + label,
+            .form-group input:not(:placeholder-shown) + label,
+            .form-group textarea:not(:placeholder-shown) + label {
+                left: 32px;
+            }
+
+            .submit-btn {
+                width: calc(100% - 40px);
+                margin: 20px 20px 40px;
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header" id="header">
+        <div class="header-content">
+            <div class="logo">
+                <img src="logo.png" alt="SCOREASCEND Logo">
+            </div>
+            <i class="fas fa-bars hamburger" id="hamburger"></i>
+            <nav class="nav" id="nav">
+                <a href="index.html">Home</a>
+                <a href="Approach.html">Approach</a>
+                <a href="Plans.html">Plans</a>
+                <a href="#contactSection">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="why-choose-us-section" id="whyChooseUsSection">
+        <h1 class="why-choose-us-title">Why Choose Us</h1>
+        <p class="why-choose-us-subtitle">Discover why SCOREASCEND is your trusted partner in achieving financial freedom and a strong credit score.</p>
+        <div class="why-choose-us-grid">
+            <div class="reason-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Affordable</h3>
+                <p>Plans start at just ₹199/month.</p>
+            </div>
+            <div class="reason-card">
+                <i class="fas fa-user-check"></i>
+                <h3>Personalized</h3>
+                <p>Dedicated expert for each client.</p>
+            </div>
+            <div class="reason-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Proven Approach</h3>
+                <p>Clear roadmap with realistic timelines (12–18 months).</p>
+            </div>
+            <div class="reason-card">
+                <i class="fas fa-handshake"></i>
+                <h3>Peace of Mind</h3>
+                <p>No harassment from recovery agents once debts are cleared in planned way.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contactSection">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2 class="contact-title">Get In Touch</h2>
+                <p class="contact-description">Ready to transform your financial future? Contact us today for a personalized consultation and take the first step towards financial freedom.</p>
+                
+                <ul class="contact-details">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Sapphire Chambers, 1153<br>Banner Road Banner 411045</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <span>+91 7498 187 185</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span>scoreascend@gmail.com</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="contact-form">
+                <div class="card">
+                    <h2>Send us a message</h2>
+                    <form id="contactForm" action="https://new Api dalo" method="POST">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" placeholder=" " required/>
+                            <label for="name">Your Name</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="_replyto" placeholder=" " required/>
+                            <label for="email">Your Email</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="phone" name="phone" placeholder=" "/>
+                            <label for="phone">Your Phone</label>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" placeholder=" " required></textarea>
+                            <label for="message">Your Message</label>
+                        </div>
+                        <!-- Optional: Subject + Send to -->
+                        <input type="hidden" name="_subject" value="New inquiry from ScoreAscend"/>
+                        <input type="hidden" name="_to" value="scoreascend@gmail.com"/>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="scroll-indicator" id="scrollIndicator">
+        <i class="fas fa-arrow-down"></i>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="Approach.html">Approach</a></li>
+                    <li><a href="Plans.html">Plan</a></li>
+                    <li><a href="#contactSection">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                 
+            </div>
+            
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Subscribe to our newsletter for updates</p>
+                <form>
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Send</button>
+                </form>
+            </div>
+            
+            <div class="footer-col contact-info">
+                <h4>Contact</h4>
+                <div style="margin-top: 20px;">
+                    <p>Sapphire Chambers, 1153</p>
+                    <p>Banner Road Banner 411045</p>
+                    <p>scoreascend@gmail.com</p>
+                    <p>+91 7498 187 185</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 ScoreAscend. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            const scrollIndicator = document.getElementById('scrollIndicator');
+            const contactSection = document.getElementById('contactSection');
+            const contactSectionTop = contactSection.offsetTop;
+            
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            if (window.scrollY >= contactSectionTop - window.innerHeight) {
+                scrollIndicator.classList.add('hidden');
+            } else {
+                scrollIndicator.classList.remove('hidden');
+            }
+        });
+
+        // Hamburger menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const nav = document.getElementById('nav');
+
+        hamburger.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            hamburger.classList.toggle('fa-times');
+            hamburger.classList.toggle('fa-bars');
+        });
+
+        // Smooth scroll functionality
+        function smoothScrollTo(element) {
+            element.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Navigation link clicks
+        document.querySelectorAll('.nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                
+                if (targetId.startsWith('#')) {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        smoothScrollTo(targetElement);
+                    }
+                } else {
+                    window.location.href = targetId;
+                }
+
+                // Close mobile menu after clicking
+                nav.classList.remove('active');
+                hamburger.classList.remove('fa-times');
+                hamburger.classList.add('fa-bars');
+            });
+        });
+
+        // Scroll indicator click
+        document.getElementById('scrollIndicator').addEventListener('click', () => {
+            const contactSection = document.getElementById('contactSection');
+            smoothScrollTo(contactSection);
+        });
+
+        // Auto scroll to contact on page scroll
+        let isScrolling = false;
+        let scrollTimer;
+
+        window.addEventListener('scroll', () => {
+            if (!isScrolling) {
+                const whySection = document.getElementById('whyChooseUsSection');
+                const whySectionBottom = whySection.offsetTop + whySection.offsetHeight;
+                
+                if (window.scrollY > whySectionBottom - 200 && window.scrollY < whySectionBottom + 100) {
+                    clearTimeout(scrollTimer);
+                    scrollTimer = setTimeout(() => {
+                        const contactSection = document.getElementById('contactSection');
+                        isScrolling = true;
+                        smoothScrollTo(contactSection);
+                        setTimeout(() => {
+                            isScrolling = false;
+                        }, 1000);
+                    }, 100);
+                }
+            }
+        });
+
+        // Why Choose Us section animation
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    const cards = entry.target.querySelectorAll('.reason-card');
+                    cards.forEach((card, index) => {
+                        setTimeout(() => {
+                            card.classList.add('animate');
+                        }, index * 150);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        observer.observe(document.getElementById('whyChooseUsSection'));
+
+        // Interactive button effects for navigation links
+        document.querySelectorAll('.nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const ripple = document.createElement('span');
+                const rect = link.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(23, 162, 184, 0.3);
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    width: 100px;
+                    height: 100px;
+                    left: ${x - 50}px;
+                    top: ${y - 50}px;
+                `;
+                
+                link.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Contact form submission with Formspree
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const form = e.target;
+            const formData = new FormData(form);
+            const submitBtn = form.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            
+            // Show loading state
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    alert('Thank you for your message! We will get back to you soon.');
+                    form.reset();
+                } else {
+                    throw new Error('Form submission failed');
+                }
+            } catch (error) {
+                alert('Oops! There was a problem submitting your form. Please try again.');
+            } finally {
+                // Reset button state
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>

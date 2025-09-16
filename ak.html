@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friend's CIBIL Score Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f7f7;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styles */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 4px solid #ffc107;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+        }
+
+        .header.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 70px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo img:hover {
+            transform: scale(1.1);
+        }
+
+        /* Hamburger Menu Styles */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            width: 30px;
+            height: 25px;
+            justify-content: space-between;
+            z-index: 1001;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger span {
+            width: 100%;
+            height: 3px;
+            background: #333;
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(7px, 7px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Navigation Styles */
+        .nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 12px 20px;
+            border-radius: 25px;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(23, 162, 184, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .nav a:hover::before {
+            left: 100%;
+        }
+
+        .nav a:hover {
+            color: #17a2b8;
+            background: rgba(23, 162, 184, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(23, 162, 184, 0.2);
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 300px;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            padding: 80px 20px 20px;
+            transition: right 0.3s ease;
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .mobile-nav a:hover {
+            background: rgba(23, 162, 184, 0.1);
+            border-color: #17a2b8;
+            color: #17a2b8;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 998;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Landing Page Content Styles */
+        .section {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 60px;
+            padding: 0 20px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        .section:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .section:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .section:nth-child(4) {
+            animation-delay: 0.6s;
+        }
+
+        .section.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .image-wrapper {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.3s ease;
+            min-width: 280px;
+        }
+
+        .image-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        .image-background {
+            position: absolute;
+            width: 100%;
+            max-width: 350px;
+            height: 250px;
+            background-color: #cce5ff;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .image-wrapper:hover .image-background {
+            transform: scale(1.1);
+        }
+
+        .image-wrapper img {
+            position: relative;
+            max-width: 280px;
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            z-index: 2;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .image-wrapper:hover img {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .image-wrapper.yellow-bg .image-background {
+            background-color: #ffe5b4;
+        }
+
+        .text-wrapper {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        h2 {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: #1a3c6e;
+            margin-bottom: 20px;
+            transition: color 0.3s ease;
+        }
+
+        .text-wrapper:hover h2 {
+            color: #ff6f61;
+        }
+
+        p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #4a4a4a;
+            transition: color 0.3s ease;
+        }
+
+        .text-wrapper:hover p {
+            color: #2a2a2a;
+        }
+
+        /* Promise Section Styles */
+        .promise-section {
+            background: linear-gradient(135deg, #2b3a67 0%, #4a5b8c 100%);
+            color: #ffffff;
+            padding: 80px 0;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-out;
+        }
+
+        .promise-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .promise-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+        }
+
+        .promise-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .promise-title {
+            text-align: center;
+            font-size: 2.8em;
+            font-weight: 800;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            color: #ffffff;
+        }
+
+        .promise-subtitle {
+            text-align: center;
+            font-size: 1.2em;
+            margin-bottom: 60px;
+            opacity: 0.95;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #ffffff;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #2b3a67;
+            color: #ffffff;
+            padding: 18px 40px;
+            font-size: 1.2em;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            background: #d4a017;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Footer Styles */
+        footer {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 40px 0 20px;
+            margin-top: auto;
+            width: 100%;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-col h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            font-weight: 600;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 40px;
+            height: 2px;
+            background: #d4a017;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #b3b3b3;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: #d4a017;
+            padding-left: 5px;
+        }
+
+        .footer-col form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-col input {
+            padding: 12px;
+            border: none;
+            background: #2c2c4e;
+            color: #fff;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .footer-col button {
+            padding: 12px;
+            border: none;
+            background: #d4a017;
+            color: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .footer-col button:hover {
+            background: #b38b14;
+        }
+
+        .footer-col .contact-info p {
+            color: #ffffff;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+            border-top: 1px solid rgba(237, 226, 226, 0.3);
+            font-size: 14px;
+            color: #b3b3b3;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .header-content {
+                padding: 0 20px;
+            }
+
+            .logo img {
+                height: 60px;
+            }
+
+            .section {
+                flex-direction: column;
+                gap: 30px;
+                padding: 0 15px;
+                margin-bottom: 40px;
+            }
+
+            .section.reverse {
+                flex-direction: column;
+            }
+
+            .image-wrapper,
+            .text-wrapper {
+                min-width: auto;
+                width: 100%;
+            }
+
+            .image-background {
+                max-width: 300px;
+                height: 200px;
+            }
+
+            .image-wrapper img {
+                max-width: 250px;
+            }
+
+            h2 {
+                font-size: 1.8em;
+                text-align: center;
+                margin-bottom: 15px;
+            }
+
+            p {
+                font-size: 1em;
+                text-align: center;
+            }
+
+            .promise-section {
+                padding: 60px 0;
+            }
+
+            .promise-container {
+                padding: 0 15px;
+            }
+
+            .promise-title {
+                font-size: 2.2em;
+            }
+
+            .promise-subtitle {
+                font-size: 1.1em;
+                margin-bottom: 40px;
+            }
+
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 1.1em;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                text-align: center;
+            }
+
+            .footer-col h4::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                margin-bottom: 20px;
+            }
+
+            .mobile-nav {
+                width: 280px;
+            }
+
+            .section {
+                margin-bottom: 30px;
+            }
+
+            .image-background {
+                max-width: 250px;
+                height: 180px;
+            }
+
+            .image-wrapper img {
+                max-width: 200px;
+            }
+
+            h2 {
+                font-size: 1.6em;
+            }
+
+            p {
+                font-size: 0.95em;
+            }
+
+            .promise-title {
+                font-size: 1.9em;
+            }
+
+            .promise-subtitle {
+                font-size: 1em;
+            }
+
+            .cta-button {
+                padding: 12px 25px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header" id="header">
+        <div class="header-content">
+            <div class="logo">
+                <img src="logo.png" alt="Company Logo">
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="Approach.html">Approach</a>
+                <a href="Plans.html">Plans</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            
+            <!-- Hamburger Menu -->
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav" id="mobileNav">
+        <a href="index.html">Home</a>
+        <a href="Approach.html">Approach</a>
+        <a href="Plans.html">Plans</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Section 1 -->
+    <div class="section">
+        <div class="image-wrapper">
+            <div class="image-background"></div>
+            <img src="Debit.jpg" alt="Debt Clearance Image">
+        </div>
+        <div class="text-wrapper">
+            <h2>Debt Clearance Plan</h2>
+            <p>
+                ✔ Review pending loans & credit card dues.<br>
+                ✔ Help you arrange funds logically (secured loans, friends/family, P2P lending, etc.).<br>
+                ✔ Close/restructure high-interest debts first.
+            </p>
+        </div>
+    </div>
+
+    <!-- Section 2 -->
+    <div class="section reverse">
+        <div class="image-wrapper yellow-bg">
+            <div class="image-background"></div>
+            <img src="creadit.jpg" alt="Credit Score Image">
+        </div>
+        <div class="text-wrapper">
+            <h2>Credit Score Building</h2>
+            <p>
+                ✔ Timely payment tracking system.<br>
+                ✔ Safe use of credit cards (below 30% utilization).<br>
+                ✔ Adding secured credit (FD-backed cards, small consumer loans).<br>
+                ✔ After 6 months: CIBIL begins to improve significantly.
+            </p>
+        </div>
+    </div>
+
+    <!-- Section 3 -->
+    <div class="section">
+        <div class="image-wrapper">
+            <div class="image-background"></div>
+            <img src="grouth.jpg" alt="Stability and Growth Image">
+        </div>
+        <div class="text-wrapper">
+            <h2>Stability & Growth</h2>
+            <p>
+                ✔ Emergency fund planning.<br>
+                ✔ Safe investment strategy (SIPs, RDs, PPF).<br>
+                ✔ Financial behavior correction for long-term score stability.
+            </p>
+        </div>
+    </div>
+
+    <!-- Promise Section -->
+    <div class="promise-section" id="promiseSection">
+        <div class="promise-container">
+            <h2 class="promise-title">OUR PROMISE</h2>
+            <p class="promise-subtitle">
+                A 1–1.5 year guided program to clear your debts and build your credit score.<br>
+                A dedicated expert assigned to you for regular follow-ups.<br>
+                A clear roadmap: from debt clearance → stable finances → strong CIBIL → unsecured loan eligibility.
+            </p>
+            <div class="cta-section">
+                <a href="contact.html" class="cta-button">Start Your Journey Today</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="Approach.html">Approach</a></li>
+                    <li><a href="Plans.html">Plan</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p style="color: #ffffff;">Subscribe to our newsletter for updates</p>
+                <form>
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <div class="contact-info" style="margin-top: 20px;">
+                    <p>Sapphire Chambers, 1153</p>
+                    <p>Banner Road Banner 411045</p>
+                    <p>scoreascend@gmail.com</p>
+                    <p>+91 7498 187 185</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p style="color: #ffffff;">&copy; 2025 ScoreAscend. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu functionality
+        const hamburger = document.getElementById('hamburger');
+        const mobileNav = document.getElementById('mobileNav');
+        const overlay = document.getElementById('overlay');
+
+        function toggleMobileMenu() {
+            hamburger.classList.toggle('active');
+            mobileNav.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : 'auto';
+        }
+
+        hamburger.addEventListener('click', toggleMobileMenu);
+        overlay.addEventListener('click', toggleMobileMenu);
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.mobile-nav a').forEach(link => {
+            link.addEventListener('click', toggleMobileMenu);
+        });
+
+        // Promise section scroll animation
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        observer.observe(document.getElementById('promiseSection'));
+
+        // Add ripple animation keyframes
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }  
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Close mobile menu on window resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                hamburger.classList.remove('active');
+                mobileNav.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+</body>
+
+</html>

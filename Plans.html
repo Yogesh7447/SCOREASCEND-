@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Subscription Plans | Stakebyte</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+            color: #fff;
+        }
+        
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+        
+        .floating-shape {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+        
+        .floating-shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .floating-shape:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            left: 70%;
+            animation-delay: -5s;
+        }
+        
+        .floating-shape:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            left: 40%;
+            animation-delay: -10s;
+        }
+        
+        .floating-shape:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            left: 85%;
+            animation-delay: -15s;
+        }
+        
+        .floating-shape:nth-child(5) {
+            width: 140px;
+            height: 140px;
+            left: 25%;
+            animation-delay: -7s;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* --- Header Styles --- */
+        .header {
+            background: #ffffff; /* Changed to white */
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 4px solid #ffc107;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            color: #333;
+        }
+
+        .header.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 100px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo img:hover {
+            transform: scale(1.1);
+        }
+
+        .nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 12px 20px;
+            border-radius: 25px;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(23, 162, 184, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .nav a:hover::before {
+            left: 100%;
+        }
+
+        .nav a:hover {
+            color: #17a2b8;
+            background: rgba(23, 162, 184, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(23, 162, 184, 0.2);
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            font-size: 24px;
+            background: none;
+            border: none;
+            color: #333;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* --- Main Content Styles --- */
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            z-index: 1;
+            margin-top: 100px;
+        }
+        
+        .title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .title h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #4CAF50, #2196F3, #9C27B0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes titleGlow {
+            from {
+                filter: drop-shadow(0 0 10px rgba(76, 175, 80, 0.5));
+            }
+            to {
+                filter: drop-shadow(0 0 20px rgba(33, 150, 243, 0.8));
+            }
+        }
+        
+        .title p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .pricing-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+        }
+        
+        .pricing-card.basic::before {
+            background: linear-gradient(90deg, #E91E63, #AD1457);
+        }
+        
+        .pricing-card.standard::before {
+            background: linear-gradient(90deg, #FF9800, #E65100);
+        }
+        
+        .pricing-card.premium::before {
+            background: linear-gradient(90deg, #00BCD4, #3F51B5);
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-header {
+            padding: 30px 30px 20px 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .card-body {
+            padding: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .plan-name {
+            font-size: 2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        
+        .plan-name.basic {
+            color: #E91E63;
+        }
+        
+        .plan-name.standard {
+            color: #FF9800;
+        }
+        
+        .plan-name.premium {
+            color: #00BCD4;
+        }
+        
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .star {
+            color: #FFD700;
+            font-size: 14px;
+        }
+        
+        .read-more {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .read-more:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .features-list {
+            list-style: none;
+            margin: 30px 0;
+        }
+        
+        .features-list li {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            font-size: 1rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .features-list li i {
+            margin-right: 15px;
+            font-size: 1.2rem;
+            width: 25px;
+            text-align: center;
+        }
+        
+        .features-list li.available i {
+            color: #4CAF50;
+        }
+        
+        .features-list li.unavailable i {
+            color: #F44336;
+            opacity: 0.6;
+        }
+        
+        .features-list li.unavailable {
+            opacity: 0.6;
+        }
+        
+        .price-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .price {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #fff, #ccc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .currency {
+            font-size: 2rem;
+            vertical-align: top;
+        }
+        
+        .period {
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.7;
+        }
+        
+        .contact-button {
+            width: 100%;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            border: none;
+            padding: 18px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .contact-button:hover::before {
+            left: 100%;
+        }
+        
+        .contact-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(76, 175, 80, 0.5);
+        }
+        
+        .contact-button:active {
+            transform: translateY(1px);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: linear-gradient(135deg, #FF9800, #E65100);
+            color: white;
+            padding: 5px 40px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transform: rotate(45deg);
+            box-shadow: 0 5px 15px rgba(230, 81, 0, 0.3);
+        }
+        
+        .pricing-card.premium {
+            transform: scale(1.05);
+            z-index: 2;
+            border: 1px solid rgba(0, 188, 212, 0.3);
+        }
+        
+        .pricing-card.premium:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+        
+        /* --- What You Get Section --- */
+        .what-you-get {
+            text-align: center;
+            margin-top: 80px;
+            margin-bottom: 60px;
+            max-width: 1000px;
+            padding: 20px;
+        }
+        
+        .what-you-get h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #4CAF50, #2196F3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            list-style: none;
+        }
+        
+        .benefits-list li {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: left;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        .benefits-list li i {
+            color: #4CAF50;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .benefits-list li:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* --- Footer Styles --- */
+        footer {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 50px 0 20px;
+            margin-top: auto;
+            width: 100%;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .footer-col h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            font-weight: 600;
+        }
+        
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 40px;
+            height: 2px;
+            background: #4CAF50;
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-col ul li a {
+            color: #b3b3b3;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-col ul li a:hover {
+            color: #4CAF50;
+            padding-left: 5px;
+        }
+        
+        .footer-col .social-links a {
+            display: inline-block;
+            height: 40px;
+            width: 40px;
+            background: #2c2c4e;
+            margin: 0 10px 10px 0;
+            text-align: center;
+            line-height: 40px;
+            border-radius: 50%;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-col .social-links a:hover {
+            background: #4CAF50;
+            transform: translateY(-3px);
+        }
+        
+        .footer-col form {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .footer-col input {
+            padding: 10px;
+            border: none;
+            background: #2c2c4e;
+            color: #fff;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        
+        .footer-col button {
+            padding: 10px;
+            border: none;
+            background: #4CAF50;
+            color: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-col button:hover {
+            background: #3e8e41;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #b3b3b3;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 0 20px;
+                flex-direction: row;
+                gap: 15px;
+            }
+            
+            .nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #ffffff; /* Changed to white for mobile nav */
+                padding: 20px;
+                gap: 10px;
+            }
+            
+            .nav.active {
+                display: flex;
+            }
+            
+            .nav a {
+                padding: 12px;
+                font-size: 1em;
+                text-align: center;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .logo img {
+                height: 60px;
+                width: auto;
+            }
+
+            .title h1 {
+                font-size: 2.5rem;
+                letter-spacing: 2px;
+            }
+            
+            .pricing-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .pricing-card {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+            
+            .pricing-card.premium {
+                transform: scale(1);
+            }
+            
+            .pricing-card.premium:hover {
+                transform: translateY(-10px);
+            }
+            
+            .plan-name {
+                font-size: 1.8rem;
+            }
+            
+            .price {
+                font-size: 3rem;
+            }
+            
+            .what-you-get h2 {
+                font-size: 2rem;
+            }
+            
+            .footer-container {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 15px;
+            }
+            
+            .title h1 {
+                font-size: 2rem;
+                letter-spacing: 1px;
+            }
+            
+            .card-header,
+            .card-body {
+                padding: 25px;
+            }
+            
+            .plan-name {
+                font-size: 1.6rem;
+            }
+            
+            .price {
+                font-size: 2.5rem;
+            }
+            
+            .features-list li {
+                font-size: 0.9rem;
+            }
+            
+            .what-you-get h2 {
+                font-size: 1.8rem;
+            }
+            
+            .benefits-list li {
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .modal-title {
+            margin-bottom: 20px;
+            text-align: center;
+            color: #4CAF50;
+        }
+        
+        .modal-text {
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal.show {
+            display: flex;
+            animation: modalFadeIn 0.3s ease-out;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+    </div>
+
+    <header class="header" id="header">
+        <div class="header-content">
+            <div class="logo">
+                <img src="logo.png" alt="Company Logo">
+            </div>
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="nav" id="nav">
+                <a href="index.html">Home</a>
+                <a href="Approach.html">Approach</a>
+                <a href="Plans.html">Plans</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="title">
+            <h1>SUBSCRIPTION PLANS</h1>
+            <p>Choose the perfect plan for your financial growth journey</p>
+        </div>
+        
+        <div class="pricing-container">
+            <div class="pricing-card basic">
+                <div class="card-header">
+                    <h2 class="plan-name basic">Basic</h2>
+                    <div class="stars">
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <ul class="features-list">
+                        <li class="available"><i class="fas fa-check-circle"></i> Dedicated guide</li>
+                        <li class="available"><i class="fas fa-check-circle"></i> Step-by-step CIBIL improvement plan</li>
+                        <li class="available"><i class="fas fa-check-circle"></i> Monthly follow-up calls</li>
+                    </ul>
+                    
+                    <div class="price-section">
+                        <div class="price">
+                            <span class="currency">$</span>199
+                        </div>
+                        <div class="period">USD Month</div>
+                    </div>
+                    
+                    <button class="contact-button" onclick="window.location.href='contact.html'">Contact Us</button>
+                </div>
+            </div>
+            
+            <div class="pricing-card standard">
+                <div class="card-header">
+                    <h2 class="plan-name standard">Standard</h2>
+                    <div class="stars">
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <ul class="features-list">
+                        <li class="available"><i class="fas fa-check-circle"></i> Everything in Basic +</li>
+                        <li class="available"><i class="fas fa-check-circle"></i> Quarterly financial health reports</li>
+                        <li class="available"><i class="fas fa-check-circle"></i> Investment & budgeting guidance</li>
+                    </ul>
+                    
+                    <div class="price-section">
+                        <div class="price">
+                            <span class="currency">$</span>299
+                        </div>
+                        <div class="period">USD Month</div>
+                    </div>
+                    
+                    <button class="contact-button" onclick="window.location.href='contact.html'">Contact Us</button>
+                </div>
+            </div>
+            
+            <div class="pricing-card premium">
+                <div class="popular-badge">Most Popular</div>
+                <div class="card-header">
+                    <h2 class="plan-name premium">Premium</h2>
+                    <div class="stars">
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <ul class="features-list">
+                        <li class="available"><i class="fas fa-check-circle"></i> Everything in Standard +</li>
+                        <li class="available"><i class="fas fa-check-circle"></i> Priority support</li>
+                        <li class="available"><i class="fas fa-check-circle"></i> Negotiation help with banks</li>
+                        <li class="available"><i class="fas fa-check-circle"></i> Exclusive workshops</li>
+                    </ul>
+                    
+                    <div class="price-section">
+                        <div class="price">
+                            <span class="currency">$</span>499
+                        </div>
+                        <div class="period">USD Month</div>
+                    </div>
+                    
+                    <button class="contact-button" onclick="window.location.href='contact.html'">Contact Us</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- What You Get Section -->
+        <div class="what-you-get">
+            <h2>WHAT YOU GET</h2>
+            <ul class="benefits-list">
+                <li><i class="fas fa-check-circle"></i> Personalized financial strategies tailored to your needs</li>
+                <li><i class="fas fa-check-circle"></i> Expert guidance to boost your CIBIL score</li>
+                <li><i class="fas fa-check-circle"></i> Access to exclusive financial tools and resources</li>
+                <li><i class="fas fa-check-circle"></i> Ongoing support to achieve long-term financial success</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="modal" id="planModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <h3 class="modal-title" id="modalTitle">Plan Details</h3>
+            <p class="modal-text" id="modalText"></p>
+            <button class="contact-button" id="modalBuy" onclick="window.location.href='contact.html'">Contact Us</button>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i> <span id="notificationText"></span>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="Approach.html">Approach</a></li>
+                    <li><a href="Plans.html">Plan</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                
+            </div>
+            
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Subscribe to our newsletter for updates</p>
+                <form>
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Send</button>
+                </form>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <div style="margin-top: 20px;">
+                    <p>Sapphire Chambers. 1153</p>
+                    <p>Banner Road Banner</p>
+                    <p>scoreascend@gmail.com</p>
+                    <p>+91 - 7498 187 185</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 ScoreAscend. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Hamburger menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const nav = document.getElementById('nav');
+
+        hamburger.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            hamburger.innerHTML = nav.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // Interactive button effects for navigation links
+        document.querySelectorAll('.nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const href = link.getAttribute('href');
+                const ripple = document.createElement('span');
+                const rect = link.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(23, 162, 184, 0.3);
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    width: 100px;
+                    height: 100px;
+                    left: ${x - 50}px;
+                    top: ${y - 50}px;
+                `;
+                
+                link.appendChild(ripple);
+                setTimeout(() => {
+                    ripple.remove();
+                    window.location.href = href;
+                }, 600);
+            });
+        });
+
+        // Plan details for modal
+        const planDetails = {
+            basic: "Our Basic plan offers a dedicated financial guide who will work with you to create a step-by-step CIBIL improvement plan. You'll receive monthly follow-up calls to track your progress and adjust strategies as needed. Perfect for those starting their financial improvement journey.",
+            standard: "The Standard plan includes everything in Basic, plus quarterly financial health reports that provide deep insights into your financial status. You'll also receive personalized investment and budgeting guidance to help you make the most of your money.",
+            premium: "Our Premium plan offers the complete package. You get everything in the Standard plan, plus priority support for urgent queries, negotiation help with banks for settlements/restructuring, and access to exclusive workshops on financial literacy. This is our most comprehensive offering."
+        };
+        
+        // DOM Elements
+        const readMoreButtons = document.querySelectorAll('.read-more');
+        const modal = document.getElementById('planModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalText = document.getElementById('modalText');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notificationText');
+        
+        // Read More button functionality
+        readMoreButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const plan = this.getAttribute('data-plan');
+                modalTitle.textContent = `${plan.charAt(0).toUpperCase() + plan.slice(1)} Plan`;
+                modalText.textContent = planDetails[plan];
+                modal.classList.add('show');
+            });
+        });
+        
+        // Close modal
+        closeModal.addEventListener('click', function() {
+            modal.classList.remove('show');
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                modal.classList.remove('show');
+            }
+        });
+        
+        // Notification function
+        function showNotification(message) {
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Add hover effect to cards
+        const cards = document.querySelectorAll('.pricing-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = this.classList.contains('premium') ? 
+                    'scale(1.05) translateY(-10px)' : 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = this.classList.contains('premium') ? 
+                    'scale(1.05)' : 'translateY(0)';
+            });
+        });
+        
+        // Animation on scroll for pricing and benefits
+        function checkScroll() {
+            const elements = document.querySelectorAll('.pricing-card, .benefits-list li');
+            
+            elements.forEach(element => {
+                const position = element.getBoundingClientRect();
+                
+                if(position.top < window.innerHeight - 100) {
+                    element.style.opacity = 1;
+                    element.style.transform = element.classList.contains('premium') ? 
+                        'scale(1.05)' : 'translateY(0)';
+                }
+            });
+        }
+        
+        // Initial state for animation
+        document.querySelectorAll('.pricing-card, .benefits-list li').forEach(element => {
+            element.style.opacity = 0;
+            element.style.transform = element.classList.contains('premium') ? 
+                'scale(0.9)' : 'translateY(50px)';
+            element.style.transition = 'all 0.8s cubic-bezier(0.17, 0.67, 0.83, 0.67)';
+        });
+        
+        window.addEventListener('scroll', checkScroll);
+        window.addEventListener('load', checkScroll);
+    </script>
+</body>
+</html>
